@@ -4,13 +4,16 @@ storage:
   dataRoot: data
 category: ai
 name: Hermes UI
-version: "0.1.5"
+version: "0.1.5-1"
 tagline: Web interface for your existing Hermes Agent
-icon: https://raw.githubusercontent.com/CarlosLugones/hermes-ui-umbrel-app/main/hermes-ui-app/icon.svg
+icon: https://raw.githubusercontent.com/ragnarok22/hermes-ui/main/public/icons/hermes-192.png
 description: >-
   A separate web interface for an existing Hermes Agent. Chat, browse skills and
-  manage scheduled tasks. Requires a privately reachable Hermes gateway and local
-  connection settings; see the community store README before installing.
+  manage scheduled tasks. Needs a one-time setup to connect to Hermes Agent; see the
+  community store README.
+releaseNotes: >-
+  Fixes the "Connection is not allowed" error when opening the app, and uses the
+  Hermes UI icon.
 developer: ragnarok22
 website: https://github.com/ragnarok22/hermes-ui
 repo: https://github.com/ragnarok22/hermes-ui

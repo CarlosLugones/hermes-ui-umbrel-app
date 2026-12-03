@@ -12,9 +12,13 @@ services:
       HOST: 0.0.0.0
       PORT: "8080"
       HERMES_UI_ENV_FILE: /config/.env
-    env_file:
-      - path: ${APP_DATA_DIR}/data/connection.env
-        required: false
+      # Umbrel's app gateway runs on the host, so its requests arrive from the
+      # app network's gateway address. Hermes UI rejects any other peer.
+      TRUSTED_PROXY_IPS: 10.21.0.1
+      # The only address Hermes UI answers to in the browser.
+      PUBLIC_ORIGIN: http://${DEVICE_DOMAIN_NAME}:${APP_PROXY_PORT}
+      # The API key is entered once, on the first-run setup page.
+      HERMES_URL: http://hermes-agent_web_1:8642
     volumes:
       - setup:/config
     healthcheck:
