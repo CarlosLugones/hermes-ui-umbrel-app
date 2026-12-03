@@ -6,7 +6,7 @@ category: ai
 name: Hermes UI
 version: "0.1.5-1"
 tagline: Web interface for your existing Hermes Agent
-icon: https://raw.githubusercontent.com/ragnarok22/hermes-ui/main/public/icons/hermes-192.png
+icon: https://raw.githubusercontent.com/CarlosLugones/hermes-ui-umbrel-app/main/hermes-ui-app/icon.png
 description: >-
   A separate web interface for an existing Hermes Agent. Chat, browse skills and
   manage scheduled tasks. Needs a one-time setup to connect to Hermes Agent; see the
