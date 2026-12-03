@@ -1,0 +1,23 @@
+manifestVersion: 1.1
+id: hermes-ui-app
+storage:
+  dataRoot: data
+category: ai
+name: Hermes UI
+version: "0.1.5"
+tagline: Web interface for your existing Hermes Agent
+icon: https://raw.githubusercontent.com/CarlosLugones/hermes-ui-umbrel-app/main/hermes-ui-app/icon.svg
+description: >-
+  A separate web interface for an existing Hermes Agent. Chat, browse skills and
+  manage scheduled tasks. Requires a privately reachable Hermes gateway and local
+  connection settings; see the community store README before installing.
+developer: ragnarok22
+website: https://github.com/ragnarok22/hermes-ui
+repo: https://github.com/ragnarok22/hermes-ui
+support: https://github.com/CarlosLugones/hermes-ui-umbrel-app/issues
+dependencies: [hermes-agent]
+port: 18891
+gallery: []
+path: ""
+submitter: CarlosLugones
+submission: https://github.com/CarlosLugones/hermes-ui-umbrel-app

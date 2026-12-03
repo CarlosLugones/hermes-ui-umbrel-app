@@ -1,0 +1,28 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: hermes-ui-app_web_1
+      APP_PORT: 8080
+      PROXY_AUTH_ADD: "true"
+
+  web:
+    image: ghcr.io/ragnarok22/hermes-ui:v0.1.5@sha256:e9134ed1f44ed403ea509f4e5d84fe47aeb07e3400c2bb410925a1c86980b8d7
+    restart: on-failure
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8080"
+      HERMES_UI_ENV_FILE: /config/.env
+    env_file:
+      - path: ${APP_DATA_DIR}/data/connection.env
+        required: false
+    volumes:
+      - setup:/config
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/ui-api/health', {signal: AbortSignal.timeout(2000)}).then(r => { if (!r.ok) process.exitCode = 1 }).catch(() => { process.exitCode = 1 })"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  setup:
